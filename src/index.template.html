@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06121f">
+<title>冬夜来信 · Merry Christmas</title>
+</head><body style="margin:0;background:#06121f">
+<div id="noel">
+<style>
+/* @styles */
+</style>
+<canvas id="sky" aria-label="发光的立体圣诞树。点击或按空格键开合，拖动旋转，点击照片放大。"></canvas>
+<h1 class="hero" aria-label="Merry Christmas"><svg viewBox="0 0 510 100" aria-hidden="true">
+<defs>
+ <linearGradient id="headgold" x1="0" x2="0.2" y1="0" y2="1"><stop stop-color="#fff4ca"/><stop offset=".55" stop-color="#f4d18c"/><stop offset="1" stop-color="#fceaca"/></linearGradient>
+ <path id="tinyStar" d="M0-12Q1-1 8 0Q1 1 0 12Q-1 1-8 0Q-1-1 0-12"/>
+</defs>
+<g fill="#ffdda1"><use href="#tinyStar" transform="translate(20,46)"/><use href="#tinyStar" transform="translate(4,59) scale(.43)"/><use href="#tinyStar" transform="translate(29,31) scale(.36)"/><use href="#tinyStar" transform="translate(490,43)"/><use href="#tinyStar" transform="translate(505,53) scale(.46)"/><use href="#tinyStar" transform="translate(479,27) scale(.4)"/></g>
+<g stroke="url(#headgold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate(39 1) skewX(-13)">
+<path d="M17 43C-4 44 7 13 40 11Q50 9 42 25L21 62C13 76 -1 74 5 65C14 53 24 75 37 42L48 16Q50 13 49 19L49 62L80 12Q83 8 82 15L74 55Q70 78 93 54"/>
+<path fill="#f8d695" stroke="none" d="M45 22L50 14L51 56L47 66L45 67ZM79 17L85 10L77 53Q75 66 82 63Q67 72 71 53Z"/>
+<path d="M93 55C112 53 112 36 103 40C90 45 86 65 98 65Q109 65 119 45Q123 35 117 38Q112 42 126 42Q133 42 119 64C126 49 134 43 137 43Q133 51 144 49Q149 48 150 41C151 34 142 41 149 42L156 43L148 64Q160 41 165 43Q161 51 173 46L177 40Q163 72 178 62Q187 56 194 40L184 70C171 103 147 88 164 76Q175 69 194 61Q197 59 200 56"/>
+<path stroke-width="4" d="M101 41Q91 52 94 61M126 44L119 63M155 44L148 63M176 41Q164 68 176 63M193 42L184 70Q181 79 176 83"/>
+<path d="M245 38C273 5 234 2 215 35C194 74 233 75 259 45C292 5 274 -4 257 41L248 65C275 21 268 49 264 56C258 70 276 66 285 42Q288 34 282 40Q278 44 291 43L283 64Q294 44 301 43Q297 53 309 46L312 40L305 57Q300 76 326 49L335 38C317 39 351 63 326 65C313 65 322 55 327 63Q337 69 349 44L360 18M340 35Q361 32 379 34M349 44Q334 80 358 57L368 40L360 64C387 22 373 53 373 64C396 27 389 49 386 56Q379 75 402 51"/>
+<path stroke-width="4.5" d="M240 14C211 24 198 75 233 64M266 24L249 64M266 46Q266 48 262 57Q258 67 268 64M291 44L284 62M312 41Q299 68 310 64M330 43Q340 61 331 63M359 20L345 55Q341 68 350 63M368 42L360 63M378 44L373 63M388 44Q388 46 384 58Q381 68 389 63"/>
+<path stroke-width="5" d="M317 30l1 -2"/>
+<path d="M417 45C411 25 382 69 403 64Q410 62 419 42Q402 85 434 45Q447 31 434 41C431 45 450 63 432 65C416 67 430 54 435 64C449 74 463 56 469 51"/>
+<path stroke-width="4.4" d="M411 41Q400 43 397 57Q395 66 403 64M418 43L412 59Q410 65 417 63M435 42C433 47 447 61 435 64"/>
+<path stroke-width="1.1" d="M210 84C261 61 403 87 444 77M69 82C87 70 125 74 146 76"/>
+</g></svg></h1>
+<header class="topbar ui">
+ <div class="brand"><svg viewBox="0 0 36 40" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2v8m-4-4h8M18 12C15 17 9 20 7 20l6 1c-2 3-5 6-9 8q12 6 28 0-5-3-9-8l6-1q-7-2-11-8ZM18 33v5M11 31l6-6 4 3 4-4"/><path d="M5 8v6m-3-3h6M30 4v7m-3-3.5h6"/></svg><span>冬夜来信</span></div>
+ <nav class="tools" aria-label="播放与显示">
+  <button class="soft songChoice" id="selectMusic" aria-haspopup="dialog" aria-controls="musicDialog">换音乐</button>
+  <button class="round" id="music" data-icon="sound" title="播放音乐" aria-label="播放音乐" aria-pressed="false"></button>
+  <button class="round" id="full" data-icon="full" title="全屏观赏" aria-label="全屏观赏"></button>
+  <button class="round" id="help" data-icon="help" title="使用说明" aria-label="使用说明"></button>
+ </nav>
+</header>
+<div class="dock ui">
+ <div class="hint"><button id="switch" aria-pressed="false">点击展开</button><i></i><span>拖动旋转</span><i></i><span id="detail">空格键开合</span></div>
+ <button id="gesture" class="gold pill" data-icon="hand" aria-pressed="false"><span>开启手势</span></button>
+ <button id="add" class="soft pill" data-icon="photo"><span>添加照片</span></button>
+ <button id="export" class="soft pill" data-icon="save"><span>保存离线版</span></button>
+</div>
+<input id="picker" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/bmp,image/gif" multiple hidden>
+<div id="pages" class="pager ui" hidden><button id="pagePrev" class="round" data-icon="left" aria-label="上一页照片"></button><button id="pageNext" class="round" data-icon="right" aria-label="下一页照片"></button></div>
+<aside id="camera" class="camera" hidden aria-label="手势预览">
+ <div class="camtop"><span data-icon="hand"></span><span id="camTitle" aria-live="polite">等待相机</span>
+ <button id="fold" class="small" data-icon="less" aria-label="缩小预览" hidden></button>
+ <button id="camClose" class="small" data-icon="close" aria-label="关闭摄像头" style="margin-left:0"></button></div>
+ <div class="camdata"><video id="feed" playsinline muted hidden></video><canvas id="mirror" width="400" height="300" aria-label="镜像预览。点左右两侧可以重新选择识别框。"></canvas>
+ <p id="guide">请允许访问摄像头。画面仅在本机处理。</p>
+ <div class="camline"><button class="action gold" id="calibrate" hidden>开始校准</button></div>
+ <span class="sub" id="privacy">仅在本机识别，不录制视频</span></div>
+</aside>
+<dialog class="sheet musicPanel" id="musicDialog" aria-labelledby="audioHeading">
+ <button class="exit round" id="closeMusic" data-icon="close" aria-label="关闭音乐面板"></button>
+ <h2 id="audioHeading">背景音乐</h2>
+ <div class="trackInfo">
+  <div class="disk" data-icon="sound" aria-hidden="true"></div>
+  <div class="trackWords">
+   <div id="trackTitle" dir="auto">平安夜</div>
+   <div id="playState" aria-live="polite">内置音乐盒 · 等待播放</div>
+  </div>
+ </div>
+ <div id="timeline" hidden>
+  <input type="range" id="seek" aria-label="歌曲进度" min="0" max="1" step="0.1" value="0">
+  <div class="times"><span id="elapsed">0:00</span><span id="duration">0:00</span></div>
+ </div>
+ <div class="volumeRow">
+  <label for="volume">音量</label>
+  <input type="range" id="volume" min="0" max="100" value="65">
+  <output id="loudness" for="volume">65%</output>
+ </div>
+ <div class="musicActions">
+  <button id="previewSong" class="action gold">播放</button>
+  <button id="chooseSong" class="action soft">选择本地音乐</button>
+ </div>
+ <input type="file" id="songFile" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac,.aac,.opus" hidden>
+ <div class="songBottom">
+  <span id="musicStatus" role="status">推荐 MP3 或 WAV</span>
+  <button id="restoreSong" hidden>恢复《平安夜》</button>
+ </div>
+ <p class="foot">音乐会循环播放。选好后关闭面板，点「保存离线版」即可把音乐、音量和照片一起带走。</p>
+</dialog>
+<div class="overlay" id="instructions" role="dialog" aria-modal="true" aria-label="使用说明" hidden>
+ <section class="sheet">
+  <button id="helpClose" class="exit round" data-icon="close" aria-label="关闭使用说明"></button>
+  <h2>打开冬夜来信</h2>
+  <p><strong>轻触星光</strong>　点击树或按空格键开合，左右拖动旋转。没加照片时，展开后会出现一颗星光爱心。</p>
+  <p><strong>用手控制</strong>　打开摄像头，按提示依次校准空背景、张手和握拳。把手掌对准框内圆点，张开五指展开，握拳收拢。保持光线稳定，尽量避开脸和杂物。</p>
+  <p><strong>装饰相册</strong>　选择照片或把图片拖进窗口。点击照片放大，可切换或移除。展开后用左右键翻页。最多 48 张，建议使用 JPG、PNG 或 WebP。</p>
+  <p><strong>带走这棵树</strong>　点「换音乐」选择歌曲。再点「保存离线版」，照片和音乐都会写入新网页。分享前请确认内容适合公开。</p>
+  <p class="foot">离线打开请使用桌面版 Edge 或 Chrome。按 H 隐藏或恢复控件，按 Esc 退出观赏。点音符播放或暂停，默认曲目为《平安夜》。</p>
+ </section>
+</div>
+<div class="overlay viewer" id="viewer" role="dialog" aria-modal="true" aria-label="照片预览" hidden>
+ <button id="viewClose" class="exit round" data-icon="close" aria-label="关闭照片"></button>
+ <img id="enlarge" alt="放大的圣诞相册照片">
+ <div class="bar"><button id="prev" class="round" data-icon="left" aria-label="上一张"></button><span id="counter" aria-live="polite"></span><button id="next" class="round" data-icon="right" aria-label="下一张"></button><button id="discard" data-icon="trash"><span>移除</span></button></div>
+</div>
+<div id="toast" class="tip" role="status" aria-live="polite" hidden></div>
+<div id="drop" class="landing" hidden>松开鼠标，挂上照片</div>
+</div>
+<script>/* @application */</script>
+</body></html>
